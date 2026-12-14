@@ -177,7 +177,7 @@ class PlayerFragment : Fragment() {
             is PlayerState.Default -> {
                 with(binding.playerButtonPlayAndPause) {
                     isEnabled = state.isPlayButtonEnabled
-                    setImageResource(R.drawable.button_play)
+                    setPlaying(false)
                 }
                 with(binding.playerButtonAddToFavoriteOrRemove) {
                     isEnabled = false
@@ -187,7 +187,7 @@ class PlayerFragment : Fragment() {
             is PlayerState.Prepared -> {
                 with(binding.playerButtonPlayAndPause) {
                     isEnabled = state.isPlayButtonEnabled
-                    setImageResource(R.drawable.button_play)
+                    setPlaying(false)
                 }
                 binding.playerButtonAddToFavoriteOrRemove.isEnabled = true
                 setFavoriteIcon(state.isFavorite)
@@ -195,7 +195,7 @@ class PlayerFragment : Fragment() {
             is PlayerState.Playing -> {
                 with(binding.playerButtonPlayAndPause) {
                     isEnabled = state.isPlayButtonEnabled
-                    setImageResource(R.drawable.button_pause)
+                    setPlaying(true)
                 }
                 binding.playerButtonAddToFavoriteOrRemove.isEnabled = true
                 setFavoriteIcon(state.isFavorite)
@@ -203,7 +203,7 @@ class PlayerFragment : Fragment() {
             is PlayerState.Paused -> {
                 with(binding.playerButtonPlayAndPause) {
                     isEnabled = state.isPlayButtonEnabled
-                    setImageResource(R.drawable.button_play)
+                    setPlaying(false)
                 }
                 binding.playerButtonAddToFavoriteOrRemove.isEnabled = true
                 setFavoriteIcon(state.isFavorite)

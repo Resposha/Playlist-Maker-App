@@ -103,13 +103,14 @@
                 app:layout_constraintHorizontal_chainStyle="spread_inside"/>
 
             <!-- Play and pause button -->
-            <ImageButton
+            <com.example.playlistmaker.player.ui.PlaybackButtonView
                 android:id="@+id/player_button_play_and_pause"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="@dimen/player_button_play_and_pause_layout_width_and_height"
+                android:layout_height="@dimen/player_button_play_and_pause_layout_width_and_height"
                 android:layout_marginTop="@dimen/player_button_play_and_pause_layout_marginTop"
                 android:background="@android:color/transparent"
-                app:srcCompat="@drawable/button_play"
+                app:playImageResId="@drawable/button_play"
+                app:pauseImageResId="@drawable/button_pause"
                 app:layout_constraintStart_toEndOf="@id/player_button_add_to_playlist"
                 app:layout_constraintEnd_toStartOf="@id/player_button_add_to_favorite_or_remove"
                 app:layout_constraintTop_toBottomOf="@id/player_artist_name"/>
