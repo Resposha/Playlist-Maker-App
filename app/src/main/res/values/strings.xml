@@ -17,6 +17,8 @@
     <string name="reload">Обновить</string>
     <string name="you_searched">Вы искали</string>
     <string name="clear_history">Очистить историю</string>
+    <string name="play">Воспроизвести</string>
+    <string name="pause">Пауза</string>
     <string name="track_time">Длительность</string>
     <string name="collection_name">Альбом</string>
     <string name="release_date">Год</string>

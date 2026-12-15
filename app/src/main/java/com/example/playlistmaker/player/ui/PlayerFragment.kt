@@ -177,7 +177,7 @@ class PlayerFragment : Fragment() {
             is PlayerState.Default -> {
                 with(binding.playerButtonPlayAndPause) {
                     isEnabled = state.isPlayButtonEnabled
-                    setImageResource(R.drawable.button_play)
+                    setPlaying(false)
                 }
                 with(binding.playerButtonAddToFavoriteOrRemove) {
                     isEnabled = false
@@ -187,7 +187,7 @@ class PlayerFragment : Fragment() {
             is PlayerState.Prepared -> {
                 with(binding.playerButtonPlayAndPause) {
                     isEnabled = state.isPlayButtonEnabled
-                    setImageResource(R.drawable.button_play)
+                    setPlaying(false)
                 }
                 binding.playerButtonAddToFavoriteOrRemove.isEnabled = true
                 setFavoriteIcon(state.isFavorite)
@@ -195,7 +195,7 @@ class PlayerFragment : Fragment() {
             is PlayerState.Playing -> {
                 with(binding.playerButtonPlayAndPause) {
                     isEnabled = state.isPlayButtonEnabled
-                    setImageResource(R.drawable.button_pause)
+                    setPlaying(true)
                 }
                 binding.playerButtonAddToFavoriteOrRemove.isEnabled = true
                 setFavoriteIcon(state.isFavorite)
@@ -203,7 +203,7 @@ class PlayerFragment : Fragment() {
             is PlayerState.Paused -> {
                 with(binding.playerButtonPlayAndPause) {
                     isEnabled = state.isPlayButtonEnabled
-                    setImageResource(R.drawable.button_play)
+                    setPlaying(false)
                 }
                 binding.playerButtonAddToFavoriteOrRemove.isEnabled = true
                 setFavoriteIcon(state.isFavorite)
@@ -228,7 +228,7 @@ class PlayerFragment : Fragment() {
         binding.playerPrimaryGenreNameValue.text = track.primaryGenreName
         binding.playerCountryValue.text = track.country
 
-        if (track.collectionName != null) {
+        if (!track.collectionName.isNullOrBlank()) {
             binding.playerCollectionName.isVisible = true
             with(binding.playerCollectionNameValue) {
                 isVisible = true
@@ -239,7 +239,7 @@ class PlayerFragment : Fragment() {
             binding.playerCollectionNameValue.isVisible = false
         }
 
-        if (track.releaseDate != null) {
+        if (!track.releaseDate.isNullOrBlank()) {
             binding.playerReleaseDate.isVisible = true
             with(binding.playerReleaseDateValue) {
                 isVisible = true

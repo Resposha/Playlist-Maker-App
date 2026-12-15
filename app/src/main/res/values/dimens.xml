@@ -45,6 +45,7 @@
     <dimen name="player_album_art_layout_marginTop">26dp</dimen>
     <dimen name="player_track_name_layout_marginTop">24dp</dimen>
     <dimen name="player_artist_name_layout_marginTop">12dp</dimen>
+    <dimen name="player_button_play_and_pause_layout_width_and_height">100dp</dimen>
     <dimen name="player_button_play_and_pause_layout_marginTop">30dp</dimen>
     <dimen name="player_playback_progress_layout_marginTop">4dp</dimen>
     <dimen name="player_track_time_layout_marginTop">30dp</dimen>
