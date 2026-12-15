@@ -157,14 +157,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/player_track_details_values_layout_marginStart"
-                android:layout_marginTop="@dimen/player_track_time_layout_marginTop"
                 android:paddingVertical="@dimen/player_track_details_paddingVertical"
                 android:gravity="end"
                 android:maxLines="1"
                 android:ellipsize="end"
                 app:layout_constraintStart_toEndOf="@id/player_track_time"
                 app:layout_constraintEnd_toStartOf="@id/right_border_for_track_details"
-                app:layout_constraintTop_toBottomOf="@id/player_playback_progress"
+                app:layout_constraintTop_toTopOf="@id/player_track_time"
+                app:layout_constraintBottom_toBottomOf="@id/player_track_time"
                 style="@style/PlayerTrackDetailsValuesStyle"
                 tools:text="5:35"/>
 
@@ -191,7 +191,8 @@
                 android:ellipsize="end"
                 app:layout_constraintStart_toEndOf="@id/player_collection_name"
                 app:layout_constraintEnd_toStartOf="@id/right_border_for_track_details"
-                app:layout_constraintTop_toBottomOf="@id/player_track_time_value"
+                app:layout_constraintTop_toTopOf="@id/player_collection_name"
+                app:layout_constraintBottom_toBottomOf="@id/player_collection_name"
                 style="@style/PlayerTrackDetailsValuesStyle"
                 tools:text="Yesterday (Remastered 2009)"/>
 
@@ -218,7 +219,8 @@
                 android:ellipsize="end"
                 app:layout_constraintStart_toEndOf="@id/player_release_date"
                 app:layout_constraintEnd_toStartOf="@id/right_border_for_track_details"
-                app:layout_constraintTop_toBottomOf="@id/player_collection_name_value"
+                app:layout_constraintTop_toTopOf="@id/player_release_date"
+                app:layout_constraintBottom_toBottomOf="@id/player_release_date"
                 style="@style/PlayerTrackDetailsValuesStyle"
                 tools:text="1965"/>
 
@@ -245,7 +247,8 @@
                 android:ellipsize="end"
                 app:layout_constraintStart_toEndOf="@id/player_primary_genre_name"
                 app:layout_constraintEnd_toStartOf="@id/right_border_for_track_details"
-                app:layout_constraintTop_toBottomOf="@id/player_release_date_value"
+                app:layout_constraintTop_toTopOf="@id/player_primary_genre_name"
+                app:layout_constraintBottom_toBottomOf="@id/player_primary_genre_name"
                 style="@style/PlayerTrackDetailsValuesStyle"
                 tools:text="Rock"/>
 
@@ -272,7 +275,8 @@
                 android:ellipsize="end"
                 app:layout_constraintStart_toEndOf="@id/player_country"
                 app:layout_constraintEnd_toStartOf="@id/right_border_for_track_details"
-                app:layout_constraintTop_toBottomOf="@id/player_primary_genre_name_value"
+                app:layout_constraintTop_toTopOf="@id/player_country"
+                app:layout_constraintBottom_toBottomOf="@id/player_country"
                 style="@style/PlayerTrackDetailsValuesStyle"
                 tools:text="Великобритания"/>
         </androidx.constraintlayout.widget.ConstraintLayout>

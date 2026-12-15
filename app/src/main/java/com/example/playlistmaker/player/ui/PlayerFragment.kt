@@ -228,7 +228,7 @@ class PlayerFragment : Fragment() {
         binding.playerPrimaryGenreNameValue.text = track.primaryGenreName
         binding.playerCountryValue.text = track.country
 
-        if (track.collectionName != null) {
+        if (!track.collectionName.isNullOrBlank()) {
             binding.playerCollectionName.isVisible = true
             with(binding.playerCollectionNameValue) {
                 isVisible = true
@@ -239,7 +239,7 @@ class PlayerFragment : Fragment() {
             binding.playerCollectionNameValue.isVisible = false
         }
 
-        if (track.releaseDate != null) {
+        if (!track.releaseDate.isNullOrBlank()) {
             binding.playerReleaseDate.isVisible = true
             with(binding.playerReleaseDateValue) {
                 isVisible = true
