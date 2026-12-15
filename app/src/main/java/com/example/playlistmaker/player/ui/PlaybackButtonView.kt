@@ -6,6 +6,7 @@ import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import android.widget.Button
 import androidx.annotation.AttrRes
 import androidx.annotation.StyleRes
 import com.example.playlistmaker.R
@@ -34,6 +35,10 @@ class PlaybackButtonView @JvmOverloads constructor(
                 recycle()
             }
         }
+
+        isClickable = true
+        isFocusable = true
+        updateContentDescription()
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -67,9 +72,20 @@ class PlaybackButtonView @JvmOverloads constructor(
         return true
     }
 
+    override fun getAccessibilityClassName(): CharSequence {
+        return Button::class.java.name
+    }
+
+    private fun updateContentDescription() {
+        contentDescription = context.getString(
+            if (isPlaying) R.string.pause else R.string.play
+        )
+    }
+
     fun setPlaying(isPlaying: Boolean) {
         if (this.isPlaying != isPlaying) {
             this.isPlaying = isPlaying
+            updateContentDescription()
             invalidate()
         }
     }
