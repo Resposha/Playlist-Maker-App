@@ -1,15 +1,13 @@
 package com.example.playlistmaker.player.ui
 
 import android.content.Context
-import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.RectF
+import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
 import androidx.annotation.AttrRes
 import androidx.annotation.StyleRes
-import androidx.core.graphics.drawable.toBitmap
 import com.example.playlistmaker.R
 
 class PlaybackButtonView @JvmOverloads constructor(
@@ -18,9 +16,8 @@ class PlaybackButtonView @JvmOverloads constructor(
     @AttrRes defStyleAttr: Int = 0,
     @StyleRes defStyleRes: Int = 0,
 ) : View(context, attrs, defStyleAttr, defStyleRes) {
-    private val playImageBitmap: Bitmap?
-    private val pauseImageBitmap: Bitmap?
-    private var imageRect = RectF(0f, 0f, 0f, 0f)
+    private val playImage: Drawable?
+    private val pauseImage: Drawable?
     private var isPlaying: Boolean = false
 
     init {
@@ -31,8 +28,8 @@ class PlaybackButtonView @JvmOverloads constructor(
             defStyleRes
         ).apply {
             try {
-                playImageBitmap = getDrawable(R.styleable.PlaybackButtonView_playImageResId)?.toBitmap()
-                pauseImageBitmap = getDrawable(R.styleable.PlaybackButtonView_pauseImageResId)?.toBitmap()
+                playImage = getDrawable(R.styleable.PlaybackButtonView_playImageResId)
+                pauseImage = getDrawable(R.styleable.PlaybackButtonView_pauseImageResId)
             } finally {
                 recycle()
             }
@@ -41,14 +38,13 @@ class PlaybackButtonView @JvmOverloads constructor(
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
-        imageRect = RectF(0f, 0f, measuredWidth.toFloat(), measuredHeight.toFloat())
+        playImage?.setBounds(0, 0, w, h)
+        pauseImage?.setBounds(0, 0, w, h)
     }
 
     override fun onDraw(canvas: Canvas) {
-        val currentImageBitmap = if (isPlaying) pauseImageBitmap else playImageBitmap
-        currentImageBitmap?.let {
-            canvas.drawBitmap(it, null, imageRect, null)
-        }
+        val currentImage = if (isPlaying) pauseImage else playImage
+        currentImage?.draw(canvas)
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
@@ -59,7 +55,6 @@ class PlaybackButtonView @JvmOverloads constructor(
                 return true
             }
             MotionEvent.ACTION_UP -> {
-                setPlaying(!isPlaying)
                 performClick()
                 return true
             }
